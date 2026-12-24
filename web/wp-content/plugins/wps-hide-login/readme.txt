@@ -6,7 +6,7 @@ Tags: rename, login, wp-login, wp-login.php, custom login url
 Requires at least: 4.1
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.9.24
+Stable tag: 1.9.25
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,10 @@ Ce cas peut provenir de plugins modifiant vos fichiers .htaccess pour ajouter ou
 La première étape consiste à vérifier votre fichier .htaccess et à le comparer à un fichier .htaccess normal, pour voir si le problème provient de ce fichier.
 
 == Changelog ==
+
+= 1.9.25 =
+* Fix security: the hidden login URL is no longer disclosed to logged-out visitors through a redirect (e.g. redirect_to in wp-comments-post.php) or through /WP-LOGIN.php on case-insensitive file systems (Thanks Iefken)
+* Redirects of logged-out visitors to a hard-coded wp-login.php URL outside the login page are no longer rewritten to the hidden login URL
 
 = 1.9.24 =
 * Fix security (Thanks Lavish Gangwar)

@@ -499,7 +499,10 @@ class Plugin {
 
         $request = parse_url( rawurldecode( $_SERVER['REQUEST_URI'] ) );
 
+        // $pagenow comes from WordPress core, which lowercases the script name: at this point it is only
+        // 'wp-login.php' when the real file was requested, also with other casing or extra path info.
         if ( ( strpos( rawurldecode( $_SERVER['REQUEST_URI'] ), 'wp-login.php' ) !== false
+               || 'wp-login.php' === $pagenow
                || ( isset( $request['path'] ) && untrailingslashit( $request['path'] ) === site_url( 'wp-login', 'relative' ) ) )
              && ! is_admin() ) {
 
@@ -648,7 +651,15 @@ class Plugin {
     }
 
     public function wp_redirect( $location, $status ) {
+        global $pagenow;
+
         if ( strpos( $location, 'https://wordpress.com/wp-login.php' ) !== false ) {
+            return $location;
+        }
+
+        // The location can come from the request, such as redirect_to in wp-comments-post.php. Outside
+        // the login page itself, never turn it into the secret login URL for a logged-out visitor.
+        if ( 'wp-login.php' !== $pagenow && ! is_user_logged_in() ) {
             return $location;
         }
 
